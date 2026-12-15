@@ -8,8 +8,8 @@
 const img = arquivo => "assets/img/" + arquivo;
 
 const CURRICULO = {
-  arquivo: "assets/Curriculo-Ana-Leticia-Cabral-do-Rosario.pdf",
-  nomeDownload: "Curriculo-Ana-Leticia-Cabral-do-Rosario.pdf"
+  arquivo: "assets/Ana Letícia Cabral do Rosário - CV.pdf",
+  nomeDownload: "Ana Letícia Cabral do Rosário - CV.pdf"
 };
 
 const PROJETOS = [
