@@ -206,7 +206,7 @@ h1, h2, h3, h4{ font-weight: 600; letter-spacing: -.015em; }
   scrollbar-color: var(--line) transparent;
 }
 .sidebar-id{ padding: 0 var(--sp-2); }
-.sidebar h1{ font-size: 1.3rem; line-height: 1.25; }
+.sidebar h1{ font-size: 1.2rem; line-height: 1.25; }
 .cargo{ display: flex; flex-direction: column; gap: var(--sp-1); margin-top: 6px; font-size: .95rem; color: var(--ink-soft); }
 .cargo-rosa{ color: var(--rose-deep); font-weight: 600; }
 
