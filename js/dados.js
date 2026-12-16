@@ -186,9 +186,9 @@ const CERTIFICACAO = [
 
 /* Trajetória (anos inteiros; fim: null = em andamento) */
 const TRAJETORIA = [
-  { nome: "Ciência da Computação", org: "Universidade Católica de Brasília", ini: 2024, fim: null,  cor: "#9c5460" },
-  { nome: "Estágio em Dados",      org: "Banco do Brasil",                    ini: 2025, fim: null, cor: "#b5677a" },
-  { nome: "Google Data Analytics", org: "Google · Coursera",                  ini: 2025, fim: 2026, cor: "#e6b4bb" },
+  { nome: "Ciência da Computação", org: "Universidade Católica de Brasília", ini: 2024, fim: null,  cor: "#7f627c" },
+  { nome: "Estágio em Dados",      org: "Banco do Brasil",                    ini: 2025, fim: null, cor: "#c9718a" },
+  { nome: "Google Data Analytics", org: "Google · Coursera",                  ini: 2025, fim: 2026, cor: "#8fb5b2" },
 ];
 
 /* Ferramentas principais. "alias" = marcas (tags) contadas como a mesma ferramenta */
@@ -203,9 +203,9 @@ const SKILLS = [
 
 const TIPOS_CERT = ["Certificação profissional", "Curso", "Evento"];
 const COR_TIPO = {
-  "Certificação profissional": "#ff6fbe",
-  "Curso": "#9d6bf5",
-  "Evento": "#5cc8f2"
+  "Certificação profissional": "#c9718a",
+  "Curso": "#927a8f",
+  "Evento": "#6fa29f"
 };
 
 const NAO_FERRAMENTA = [];

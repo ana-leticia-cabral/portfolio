@@ -214,7 +214,7 @@ function renderMeses(){
     corpo = `<div class="linha ${filtro.mes !== null ? "tem-sel" : ""}"><div class="plot">` +
       gl.map(i => `<div class="gl" style="bottom:${i / topo * 100}%"><span class="gl-n">${i}</span></div>`).join("") +
       `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-         <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#db7f8e" stop-opacity=".38"/><stop offset="1" stop-color="#db7f8e" stop-opacity="0"/></linearGradient></defs>
+         <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#927a8f" stop-opacity=".38"/><stop offset="1" stop-color="#927a8f" stop-opacity="0"/></linearGradient></defs>
          ${filtro.ferr ? `<path class="l-total" d="${curva(ptsT)}"/>` : ""}
          <path class="l-area" d="${area}"/>
          <path class="l-line" d="${curva(ptsF)}"/>
@@ -258,7 +258,7 @@ function renderTipos(){
       const sel = filtro.tipo === d.t;
       const pct = soma ? Math.round(d.n / soma * 100) : 0;
       const tp = `<b>${d.t}</b><br>${plural(d.n, "item", "itens")} · ${pct}% do total`;
-      const cor = COR_TIPO[d.t] || "#e6b4bb";
+      const cor = COR_TIPO[d.t] || "#a896ab";
       return `<button type="button" class="hrow" data-tipo="${esc(d.t)}" aria-pressed="${sel}" ${d.n ? "" : "disabled"} data-tip="${esc(tp)}">
         <span class="h-top"><span class="h-nome">${d.t}</span><span class="h-val">${d.n}<small>${pct}%</small></span></span>
         <span class="h-track"><span class="h-fill" style="--tipo-cor:${esc(cor)};width:${d.n / topo * 100}%"></span></span>
