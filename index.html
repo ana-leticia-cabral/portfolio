@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ana Letícia Cabral do Rosário — Portfólio de Dados</title>
 <meta name="description" content="Portfólio de Ana Letícia Cabral do Rosário, analista de dados: projetos, certificações, prática técnica e currículo.">
-<meta name="theme-color" content="#f6f2e8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23faf8f9'/><rect x='4' y='21' width='5' height='7' rx='2' fill='%23f9a8d4'/><rect x='11' y='12' width='5' height='16' rx='2' fill='%23ec4899'/><rect x='18' y='17' width='5' height='11' rx='2' fill='%23f9a8d4'/><rect x='25' y='5' width='5' height='23' rx='2' fill='%23be185d'/><path d='M 6.5 20 L 13.5 14 L 20.5 16 L 27.5 7' stroke='%23831843' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='6.5' cy='20' r='1.2' fill='%23831843'/><circle cx='13.5' cy='14' r='1.2' fill='%23831843'/><circle cx='20.5' cy='16' r='1.2' fill='%23831843'/><circle cx='27.5' cy='7' r='1.2' fill='%23831843'/></svg>">
+<meta name="theme-color" content="#141226">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f1c38'/><rect x='4' y='21' width='5' height='7' rx='2' fill='%23a78bfa'/><rect x='11' y='12' width='5' height='16' rx='2' fill='%23ec5fb4'/><rect x='18' y='17' width='5' height='11' rx='2' fill='%23a78bfa'/><rect x='25' y='5' width='5' height='23' rx='2' fill='%23ff8fd0'/><path d='M 6.5 20 L 13.5 14 L 20.5 16 L 27.5 7' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='6.5' cy='20' r='1.2' fill='%23ffffff'/><circle cx='13.5' cy='14' r='1.2' fill='%23ffffff'/><circle cx='20.5' cy='16' r='1.2' fill='%23ffffff'/><circle cx='27.5' cy='7' r='1.2' fill='%23ffffff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,7 +56,6 @@
       <!-- a numeração (01, 02…) é automática, feita pelo CSS -->
       <nav class="nav-pills" id="navPills" aria-label="Seções do portfólio">
         <a href="#topo" class="active">Painel</a>
-        <a href="#sobre">Sobre</a>
         <a href="#curriculo">Currículo</a>
         <a href="#certificacoes">Certificações</a>
         <a href="#projetos">Projetos</a>
@@ -95,51 +94,57 @@
 
     <!-- ---------- PAINEL (início) ---------- -->
     <section class="hero tab-panel" id="topo">
-      <div class="hero-head">
-        <div class="eyebrow">Portfólio · Dados</div>
-        <h2>Transformando dados em decisões, uma análise por vez.</h2>
-        <p class="sub">Este portfólio é um painel interativo: clique nas ferramentas ou nas barras para filtrar os números e os projetos.</p>
-      </div>
+      <div class="home">
 
-      <div class="kpis" id="kpis">
-        <div class="kpi" id="kpi-proj"><span class="kpi-rotulo">Projetos</span><span class="kpi-valor">0</span><span class="kpi-sub"></span></div>
-        <div class="kpi" id="kpi-cert"><span class="kpi-rotulo">Certificados</span><span class="kpi-valor">0</span><span class="kpi-sub"></span></div>
-        <div class="kpi kpi-tec" id="kpi-tec"><span class="kpi-rotulo">Tecnologias</span><span class="kpi-valor">0</span><span class="kpi-sub"></span><div class="kpi-tools" id="kpiTools"></div></div>
-      </div>
-
-      <div class="dash-grid">
-        <article class="chart-card" id="card-meses"></article>
-        <article class="chart-card" id="card-tipos"></article>
-        <article class="chart-card" id="card-traj"></article>
-
-        <div class="destaques">
-          <div class="destaques-head">
-            <div>
-              <div class="eyebrow">Trabalhos</div>
-              <h3 id="destaquesTitulo">Projetos</h3>
+        <div class="home-main">
+          <header class="banner">
+            <div class="banner-texto">
+              <div class="eyebrow">Portfólio · Dados</div>
+              <h2>Olá, eu sou a Ana Letícia.</h2>
+              <p class="sub">Transformo dados em decisões, uma análise por vez. Este painel é interativo: clique nas ferramentas ou no gráfico para filtrar os projetos.</p>
+              <div class="banner-acoes">
+                <button class="btn btn-principal" type="button" data-ir="projetos">Ver projetos</button>
+                <button class="btn btn-secundario" type="button" data-ir="curriculo">Currículo</button>
+              </div>
             </div>
-            <button class="link-texto" type="button" id="verTodosProjetos">Ver detalhes →</button>
+          </header>
+
+          <section class="destaques" aria-labelledby="destaquesTitulo">
+            <div class="destaques-head">
+              <h3 id="destaquesTitulo">Projetos recentes</h3>
+              <button class="link-texto" type="button" id="verTodosProjetos">Ver todos →</button>
+            </div>
+            <div class="proj-lista" id="destaques"></div>
+          </section>
+
+          <div class="home-graficos">
+            <article class="chart-card" id="card-meses"></article>
+            <article class="chart-card" id="card-tipos"></article>
           </div>
-          <div class="dest-lista" id="destaques"></div>
         </div>
+
+        <aside class="perfil-card" aria-label="Resumo do perfil">
+          <div class="perfil-topo">
+            <img class="perfil-avatar" src="assets/img/minha-foto.jpeg" alt="Foto de Ana Letícia">
+            <strong>Ana Letícia</strong>
+            <span>Analista de Dados · Brasília</span>
+          </div>
+
+          <div class="perfil-stats" id="kpis">
+            <div class="stat" id="kpi-proj"><span class="kpi-valor">0</span><span class="kpi-rotulo">Projetos</span><span class="kpi-sub"></span></div>
+            <div class="stat" id="kpi-cert"><span class="kpi-valor">0</span><span class="kpi-rotulo">Certificados</span><span class="kpi-sub"></span></div>
+            <div class="stat" id="kpi-tec"><span class="kpi-valor">0</span><span class="kpi-rotulo">Tecnologias</span><span class="kpi-sub"></span></div>
+          </div>
+
+          <div class="perfil-tools">
+            <div class="perfil-tools-head"><h4>Ferramentas</h4><span>clique para filtrar</span></div>
+            <div class="tools-lista" id="toolsLista"></div>
+          </div>
+        </aside>
+
       </div>
     </section>
 
-    <!-- ---------- SOBRE ---------- -->
-    <section class="sobre tab-panel" id="sobre">
-      <div class="eyebrow">SOBRE MIM</div>
-      <h3>Da curiosidade por números à rotina de uma analista.</h3>
-
-      <p>Meu nome é <strong>Ana Letícia Cabral do Rosário</strong>, nasci em novembro de 2004 e moro em Brasília, Distrito Federal. Sou apaixonada pela área de dados, por escrever códigos e por trabalhar com números com o objetivo de investigar e solucionar problemas reais.</p>
-
-      <p>Meu interesse pela área surgiu a partir dos meus primeiros estudos em bancos de dados, iniciados com as aulas do professor Gustavo Guanabara, como forma de complementar os conhecimentos adquiridos durante minha graduação em <strong>Ciência da Computação</strong>.</p>
-
-      <p>Em 2025, iniciei meu estágio no Edifício Banco do Brasil, em Brasília, integrando o time de <strong>Risco Social, Ambiental e Climático da ASG</strong>. Essa experiência foi fundamental para conhecer o mercado de trabalho, desenvolver minhas habilidades profissionais e, principalmente, colocar em prática conhecimentos adquiridos ao longo da minha formação.</p>
-
-      <p>Durante o estágio, desenvolvi competências técnicas e interpessoais, incluindo <strong>comunicação e participação ativa em reuniões diárias, construção e manutenção de dashboards analíticos no Microsoft Power BI, elaboração de queries para bancos de dados PostgreSQL e IBM DB2, além do uso de planilhas para organização e análise de informações</strong>.</p>
-
-      <p>Atualmente, sigo me aprofundando constantemente em dois campos que me fascinam: <strong>Análise de Dados</strong> e <strong>Ciência de Dados</strong>. Busco transformar cada novo conhecimento em prática, desenvolvendo minha capacidade de analisar informações, escrever código e utilizar dados para compreender problemas e encontrar soluções.</p>
-    </section>
 
     <!-- ---------- CURRÍCULO ---------- -->
     <section class="curriculo tab-panel" id="curriculo">

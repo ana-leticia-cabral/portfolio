@@ -19,7 +19,7 @@ const PROJETOS = [
    link: "https://app.powerbi.com/view?r=eyJrIjoiMWYzZjQ2MDQtMjliZC00MzViLWEyN2ItOWU4Zjc2OTIxZTZiIiwidCI6Ijk0MDBmNTdkLWIwY2EtNGQzOC1iNzA5LWYxYTA3ZDIyMTY4NyJ9",
    descricao: "A educação é um dos principais eixos sociais: ela amplia o repertório de conhecimentos, prepara para a convivência em sociedade e abre oportunidades profissionais. O ENEM hoje é a principal porta de entrada para o ensino superior no Brasil. Acompanhar quantas pessoas realmente fazem o exame ao longo do tempo, oferece um panorama da procura por educação superior e as características de quem a busca. <br><br>Fonte dos dados: <br>https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem → Microdados do ENEM. <br>Data da coleta dos dados: 17/11/2026.",
    imagem: img("projeto-enem.png"),
-   tags: ["Power BI", "DAX", "Power Query"],
+   tags: ["Microsoft Power BI"],
   },
   {categoria: "Machine Learning",
    ano: "Outubro, 2026",
@@ -27,7 +27,7 @@ const PROJETOS = [
    link: "https://ana-leticia-cabral.github.io/formacao-plena-analise-ciencia-dados-2026/7-modulo-intermediarioII-outubro2026/projeto-previsao-sentimentos-consumidores/jupyter-notebook/analise-de-sentimentos.html",
    descricao: "Projeto Multidisciplinar III da formação de Análise e Ciência de dados da Udemy, no qual dei início aos estudos de Aprendizado de Máquina, utilizando dados de um dataset da plataforma Kaggle chamado Merged Olist Brazilian E-Commerce Dataset for EDA (Conjunto de Dados de E-Commerce Brasileiro da Olist Mesclado para EDA).",
    imagem: img("projeto-sentimento-consumidores.webp"),
-   tags: ["Python", "Pandas", "Re", "Nltk", "Sklearn"],
+   tags: ["Python"],
   },
   {categoria: "Manipulação e Análise",
    ano: "Outubro, 2026",
@@ -35,14 +35,14 @@ const PROJETOS = [
    link: "https://ana-leticia-cabral.github.io/formacao-plena-analise-ciencia-dados-2026/6-modulo-intermediario-I-setembro2026/projeto-multidisciplinar-II.html",
    descricao: "Projeto Multidisciplinar II da formação de Análise e Ciência de dados da Udemy, no qual eu realizei análise das estruturas políticas dos municípios brasileiros para a gestão de assuntos relacionados à igualdade racial, segundo a pesquisa MUNIC 2024 (Pesquisa de Informações Básicas Municipais).",
    imagem: img("projeto-munic.png"),
-   tags: ["Python", "NumPy", "Pandas", "Matplotlib"],
+   tags: ["Python"],
   },
   {categoria: "ESTATÍSTICA E SIMULAÇÃO",
    ano: "Setembro, 2026",
    titulo: "Simulação de IMC e risco cardíaco com Python",
    link: "https://ana-leticia-cabral.github.io/formacao-plena-analise-ciencia-dados-2026/6-modulo-intermediario-I-setembro2026/projeto-multidisciplinar-I.html",
    descricao: "Projeto Multidisciplinar I da formação de Análise e Ciência de dados da Udemy, no qual eu realizei a simulação em Python que gera 200 mil indivíduos com altura, peso e sexo a partir da distribuição normal, calcula o IMC e o classifica conforme a OMS, associando cada faixa a um nível de risco cardíaco. A análise usa funções próprias de tendência central, dispersão e posição para comparar os grupos com e sem risco e interpretar a distribuição dos dados.",
-   tags: ["Python", "NumPy", "Pandas", "Matplotlib"],
+   tags: ["Python"],
    imagem: img("projeto-imc.webp")
   },
   {
@@ -51,7 +51,7 @@ const PROJETOS = [
     titulo: "Mortalidade Evitável no Brasil",
     link: "https://app.powerbi.com/view?r=eyJrIjoiZmVkYWY3NjktMDNhYi00YmEyLTk5MmYtMjY5NmU0NmZhYzIxIiwidCI6Ijk0MDBmNTdkLWIwY2EtNGQzOC1iNzA5LWYxYTA3ZDIyMTY4NyJ9",
     descricao: "Análise da mortalidade evitável no Brasil com dados do DATASUS/SIM, aplicando a classificação de evitabilidade de Malta et al. em um pipeline de ETL e visualização em Power BI.",
-    tags: ["Power BI", "DAX"],
+    tags: ["Microsoft Power BI"],
     imagem: img("projeto-mortalidade.webp")
   },
   {
@@ -60,7 +60,7 @@ const PROJETOS = [
     titulo: "Como uma empresa de bem-estar pode ser inteligente?",
     link: "https://www.kaggle.com/code/ninha0911/h-bitos-de-usu-rios-fitbit",
     descricao: "Projeto final de conclusão do programa Google Data Analytics: identificar o comportamento dos consumidores de dispositivos inteligentes e como transformar em estratégia de marketing.",
-    tags: ["Google", "Coursera", "Kaggle", "Python"],
+    tags: ["Python"],
     imagem: img("projeto-fitbit.webp")
   },
   {
@@ -78,7 +78,7 @@ const PROJETOS = [
     titulo: "Relatório de Vendas — Chaska Café",
     link: "https://app.powerbi.com/view?r=eyJrIjoiOTE3YjI5NGItYTg4Yi00ZWI1LWI5MWEtZWUxNDk3ZDYwOWE2IiwidCI6IjQ5Nzc0MTY5LTBmZWMtNDdmNy04YTlhLTE0YzIzMGI1MTIyMiJ9",
     descricao: "Meu primeiro projeto: Análise de vendas de uma rede de fast-food, cobrindo desempenho por produto, sazonalidade e insights de negócio.",
-    tags: ["Power BI", "Google Sheets"],
+    tags: ["Google Sheets", "Microsoft Power BI"],
     imagem: img("projeto-chaska.webp")
   },
 ];
@@ -102,7 +102,7 @@ const PRATICA = [
 
 const CERTIFICACAO = [
   {
-    categoria: "Formação plena",
+    categoria: "Curso",
     ano: "Em andamento",
     titulo: "Análise e Ciência de dados — Udemy",
     descricao: "Formação em Data Science e IA (Python, R e Excel). Foco na consolidação do ciclo de dados (coleta, tratamento, análise e sumarização) e no aprendizado de Machine Learning e Inteligência Artificial para desenvolvimento de análises preditivas.",
@@ -187,7 +187,7 @@ const CERTIFICACAO = [
 /* Trajetória (anos inteiros; fim: null = em andamento) */
 const TRAJETORIA = [
   { nome: "Ciência da Computação", org: "Universidade Católica de Brasília", ini: 2024, fim: null,  cor: "#9c5460" },
-  { nome: "Estágio em Dados",      org: "Banco do Brasil",                    ini: 2025, fim: 2026, cor: "#b5677a" },
+  { nome: "Estágio em Dados",      org: "Banco do Brasil",                    ini: 2025, fim: null, cor: "#b5677a" },
   { nome: "Google Data Analytics", org: "Google · Coursera",                  ini: 2025, fim: 2026, cor: "#e6b4bb" },
 ];
 
@@ -201,11 +201,11 @@ const SKILLS = [
   { nome: "Google Sheets", alias: ["google sheets"],                 uso: "Análise e manipulação de dados" },
 ];
 
-const TIPOS_CERT = ["Formação plena", "Certificação profissional", "Curso", "Evento"];
+const TIPOS_CERT = ["Certificação profissional", "Curso", "Evento"];
 const COR_TIPO = {
-  "Formação plena": "#9c5460",
-  "Curso": "#b5677a",
-  "Certificação profissional": "#e6b4bb",
-  "Evento": "#f1d3d7"
+  "Certificação profissional": "#ff6fbe",
+  "Curso": "#9d6bf5",
+  "Evento": "#5cc8f2"
 };
-const NAO_FERRAMENTA = ["google", "coursera", "kaggle"];  // plataformas, não entram na contagem de tecnologias
+
+const NAO_FERRAMENTA = [];
