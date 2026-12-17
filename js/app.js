@@ -21,12 +21,12 @@ const ABAS_COM_FILTRO = ["topo", "projetos", "certificacoes", "pratica"];
 let abaAtual = "topo";
 
 /* Estado global dos filtros — todo o painel reage a ele */
-const filtro = { ferr: null, tipo: null, mes: null };
+const filtro = { ferr: null, tipo: null, cat: null };
 const ui = { tabela: { meses: false, tipos: false, traj: false }, projCat: "Todas", projBusca: "", projOrdem: "recentes", certAgrupar: "ano" };
 
 const temFerr = it => !filtro.ferr || it.tags.some(t => filtro.ferr.alias.includes(t.toLowerCase()));
 const projFerr = () => PROJETOS.filter(temFerr);
-const projVisiveis = () => PROJETOS.filter(p => temFerr(p) && (filtro.mes === null || p.key === filtro.mes));
+const projVisiveis = () => PROJETOS.filter(p => temFerr(p) && (!filtro.cat || p.categoria === filtro.cat));
 const certFerr = () => CERTIFICACAO.filter(temFerr);
 const certVisiveis = () => CERTIFICACAO.filter(c => temFerr(c) && (!filtro.tipo || c.categoria === filtro.tipo));
 const praticaVisiveis = () => PRATICA.filter(temFerr);
@@ -42,7 +42,7 @@ function alternarFerr(f){
   filtro.ferr = (filtro.ferr && filtro.ferr.nome === f.nome) ? null : f;
   renderTudo();
 }
-function limparFiltros(){ filtro.ferr = null; filtro.tipo = null; filtro.mes = null; renderTudo(); }
+function limparFiltros(){ filtro.ferr = null; filtro.tipo = null; filtro.cat = null; renderTudo(); }
 
 /* botão "Limpar filtros" exibido em qualquer lista vazia */
 document.addEventListener("click", e => {
@@ -93,7 +93,7 @@ function renderFiltrosAtivos(){
   const itens = [];
   if(filtro.ferr) itens.push({ k: "ferr", r: "Ferramenta", v: filtro.ferr.nome });
   if(filtro.tipo) itens.push({ k: "tipo", r: "Tipo", v: filtro.tipo });
-  if(filtro.mes !== null) itens.push({ k: "mes", r: "Mês", v: MESES_ABR[filtro.mes % 12] + "/" + Math.floor(filtro.mes / 12) });
+  if(filtro.cat) itens.push({ k: "cat", r: "Categoria", v: filtro.cat });
   bar.hidden = !itens.length || !ABAS_COM_FILTRO.includes(abaAtual);
   if(bar.hidden) return;
   bar.innerHTML = `<span class="filtros-rotulo">Filtrando</span>` +
@@ -170,7 +170,7 @@ function renderFerramentas(lista){
 }
 
 /* =====================================================
-   CARTÃO: projetos por mês
+   CARTÃO: projetos por categoria
 ===================================================== */
 function cabecalhoCard(id, titulo, sub){
   return `<div class="chart-head">
@@ -179,106 +179,49 @@ function cabecalhoCard(id, titulo, sub){
   </div>`;
 }
 
-/* curva suave entre pontos (sem ultrapassar os valores) */
-function curva(pts){
-  return pts.map((p, i) => {
-    if(!i) return `M ${p[0]} ${p[1]}`;
-    const q = pts[i - 1], xm = (q[0] + p[0]) / 2;
-    return `C ${xm} ${q[1]}, ${xm} ${p[1]}, ${p[0]} ${p[1]}`;
-  }).join(" ");
-}
-
-function renderMeses(){
+function renderCategorias(){
   const card = document.getElementById("card-meses");
-  const min = Math.min(...PROJETOS.map(p => p.key)), max = Math.max(...PROJETOS.map(p => p.key));
-  const meses = [];
-  for(let k = min; k <= max; k++) meses.push(k);
-  const total = k => PROJETOS.filter(p => p.key === k);
-  const filt  = k => projFerr().filter(p => p.key === k);
-  const topo = Math.max(2, ...meses.map(k => total(k).length));
-  const sub = filtro.ferr ? `Linha rosa: projetos com ${esc(filtro.ferr.nome)} · tracejada: todos` : "Clique em um ponto para filtrar por mês";
+  const base = projFerr();
+  const dados = [...new Set(PROJETOS.map(p => p.categoria))]
+    .map(c => ({ c, l: base.filter(p => p.categoria === c) }))
+    .sort((a, b) => b.l.length - a.l.length);
+  const topo = Math.max(1, ...dados.map(d => d.l.length));
+  const sub = filtro.ferr ? `Projetos com ${esc(filtro.ferr.nome)} · clique para filtrar` : "Clique em uma barra para filtrar";
   let corpo;
 
   if(ui.tabela.meses){
-    corpo = `<table class="tbl"><thead><tr><th>Mês</th><th>Projetos</th><th>Títulos</th></tr></thead><tbody>` +
-      meses.map(k => { const l = filt(k);
-        return `<tr><td>${MESES_ABR[k % 12]}/${Math.floor(k / 12)}</td><td class="num">${l.length}</td><td>${l.map(p => esc(p.titulo)).join("; ") || "—"}</td></tr>`; }).join("") +
+    corpo = `<table class="tbl"><thead><tr><th>Categoria</th><th>Projetos</th><th>Títulos</th></tr></thead><tbody>` +
+      dados.map(d => `<tr><td>${d.c}</td><td class="num">${d.l.length}</td><td>${d.l.map(p => esc(p.titulo)).join("; ") || "—"}</td></tr>`).join("") +
       `</tbody></table>`;
   } else {
-    const n = meses.length;
-    const ponto = (i, v) => [ (i + .5) / n * 100, 100 - v / topo * 100 ];
-    const ptsF = meses.map((k, i) => ponto(i, filt(k).length));
-    const ptsT = meses.map((k, i) => ponto(i, total(k).length));
-    const area = curva(ptsF) + ` L ${ptsF[n - 1][0]} 100 L ${ptsF[0][0]} 100 Z`;
-    const gl = []; for(let i = 0; i <= topo; i++) gl.push(i);
-    corpo = `<div class="linha ${filtro.mes !== null ? "tem-sel" : ""}"><div class="plot">` +
-      gl.map(i => `<div class="gl" style="bottom:${i / topo * 100}%"><span class="gl-n">${i}</span></div>`).join("") +
-      `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-         <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#927a8f" stop-opacity=".38"/><stop offset="1" stop-color="#927a8f" stop-opacity="0"/></linearGradient></defs>
-         ${filtro.ferr ? `<path class="l-total" d="${curva(ptsT)}"/>` : ""}
-         <path class="l-area" d="${area}"/>
-         <path class="l-line" d="${curva(ptsF)}"/>
-       </svg>` +
-      `<div class="cols">` +
-      meses.map(k => {
-        const t = total(k), f = filt(k);
-        const sel = filtro.mes === k;
-        const nomes = f.map(p => "• " + esc(p.titulo)).join("<br>");
-        const tp = `<b>${MESES_NOME[k % 12]} de ${Math.floor(k / 12)}</b><br>${plural(f.length, "projeto", "projetos")}${filtro.ferr ? " <span>de " + t.length + "</span>" : ""}${nomes ? "<br>" + nomes : ""}`;
-        return `<button type="button" class="bcol" data-mes="${k}" aria-pressed="${sel}" data-tip="${esc(tp)}" aria-label="${MESES_ABR[k % 12]} ${Math.floor(k / 12)}: ${plural(f.length, "projeto", "projetos")}">
-          ${f.length ? `<span class="dot" style="bottom:${f.length / topo * 100}%"><span class="b-n">${f.length}</span></span>` : ""}
-          <span class="lbl">${MESES_ABR[k % 12]}<small>${Math.floor(k / 12)}</small></span>
-        </button>`;
-      }).join("") + `</div></div></div>`;
-  }
-  card.innerHTML = cabecalhoCard("meses", "Projetos por mês", sub) + corpo;
-}
-
-/* =====================================================
-   CARTÃO: certificações por tipo (barras)
-===================================================== */
-function renderTipos(){
-  const card = document.getElementById("card-tipos");
-  const base = certFerr();
-  const dados = TIPOS_CERT.map(t => ({ t, n: base.filter(c => c.categoria === t).length }))
-  .sort((a, b) => b.n - a.n);
-  const soma = dados.reduce((s, d) => s + d.n, 0);
-  const topo = Math.max(1, ...dados.map(d => d.n));
-  const sub = filtro.ferr ? `Itens com ${esc(filtro.ferr.nome)} · clique para filtrar` : "Clique em uma barra para filtrar";
-  let corpo;
-
-  if(ui.tabela.tipos){
-    corpo = `<table class="tbl"><thead><tr><th>Tipo</th><th>Itens</th><th>%</th></tr></thead><tbody>` +
-      dados.map(d => `<tr><td>${d.t}</td><td class="num">${d.n}</td><td class="num">${soma ? Math.round(d.n / soma * 100) : 0}%</td></tr>`).join("") +
-      `</tbody></table>`;
-  } else if(!soma){
-    corpo = `<p class="vazio">Nenhuma certificação com esta ferramenta.</p>`;
-  } else {
-    corpo = `<div class="hbars ${filtro.tipo ? "tem-sel" : ""}">` + dados.map(d => {
-      const sel = filtro.tipo === d.t;
-      const pct = soma ? Math.round(d.n / soma * 100) : 0;
-      const tp = `<b>${d.t}</b><br>${plural(d.n, "item", "itens")} · ${pct}% do total`;
-      const cor = COR_TIPO[d.t] || "#a896ab";
-      return `<button type="button" class="hrow" data-tipo="${esc(d.t)}" aria-pressed="${sel}" ${d.n ? "" : "disabled"} data-tip="${esc(tp)}">
-        <span class="h-top"><span class="h-nome">${d.t}</span><span class="h-val">${d.n}<small>${pct}%</small></span></span>
-        <span class="h-track"><span class="h-fill" style="--tipo-cor:${esc(cor)};width:${d.n / topo * 100}%"></span></span>
+    corpo = `<div class="hbars ${filtro.cat ? "tem-sel" : ""}">` + dados.map(d => {
+      const n = d.l.length;
+      const tp = `<b>${d.c}</b><br>${d.l.map(p => "• " + esc(p.titulo)).join("<br>") || "Nenhum projeto"}`;
+      return `<button type="button" class="hrow" data-categoria="${esc(d.c)}" aria-pressed="${filtro.cat === d.c}" ${n ? "" : "disabled"} data-tip="${esc(tp)}">
+        <span class="h-top"><span class="h-nome">${d.c}</span><span class="h-val">${n}</span></span>
+        <span class="h-track"><span class="h-fill" style="--tipo-cor:#927a8f;width:${n / topo * 100}%"></span></span>
       </button>`;
-    }).join("") + `</div>
-    <p class="hbars-total">${plural(soma, "item", "itens")} no total</p>`;
+    }).join("") + `</div>`;
   }
-  card.innerHTML = cabecalhoCard("tipos", "Certificações por tipo", sub) + corpo;
+  card.innerHTML = cabecalhoCard("meses", "Projetos por categoria", sub) + corpo;
 }
 
 /* interações dos gráficos (delegação) */
 document.getElementById("topo").addEventListener("click", e => {
   const tb = e.target.closest("[data-tabela]");
   if(tb){ const id = tb.getAttribute("data-tabela"); ui.tabela[id] = !ui.tabela[id]; renderGraficos(); return; }
-  const m = e.target.closest("[data-mes]");
-  if(m){ const k = parseInt(m.getAttribute("data-mes"), 10); filtro.mes = filtro.mes === k ? null : k; renderTudo(); return; }
+  const c = e.target.closest("[data-categoria]");
+  if(c && !c.disabled){ const v = c.getAttribute("data-categoria"); filtro.cat = filtro.cat === v ? null : v; renderTudo(); return; }
   const t = e.target.closest("[data-tipo]");
   if(t && !t.disabled){ const v = t.getAttribute("data-tipo"); filtro.tipo = filtro.tipo === v ? null : v; renderTudo(); }
 });
-function renderGraficos(){ esconderTip(); renderMeses(); renderTipos(); }
+/* o Painel mostra só o gráfico de projetos, ocupando a largura toda */
+const cardTipos = document.getElementById("card-tipos");
+if(cardTipos){
+  cardTipos.style.display = "none";
+  cardTipos.parentElement.style.gridTemplateColumns = "1fr";
+}
+function renderGraficos(){ esconderTip(); renderCategorias(); }
 
 /* =====================================================
    LISTA DE PROJETOS (painel)
@@ -286,7 +229,7 @@ function renderGraficos(){ esconderTip(); renderMeses(); renderTipos(); }
 function renderDestaques(){
   const ps = projVisiveis().sort((a, b) => b.key - a.key);
   const box = document.getElementById("destaques");
-  document.getElementById("destaquesTitulo").textContent = (filtro.ferr || filtro.mes !== null) ? plural(ps.length, "projeto no recorte", "projetos no recorte") : "Projetos recentes";
+  document.getElementById("destaquesTitulo").textContent = (filtro.ferr || filtro.cat) ? plural(ps.length, "projeto no recorte", "projetos no recorte") : "Projetos recentes";
   if(!ps.length){
     box.innerHTML = `<p class="vazio">Nenhum projeto neste recorte. <button type="button" data-limpar-tudo>Limpar filtros</button></p>`;
     return;
@@ -306,7 +249,7 @@ document.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", 
    ABA PROJETOS
 ===================================================== */
 function renderProjetos(){
-  const base = PROJETOS.filter(p => temFerr(p) && (filtro.mes === null || p.key === filtro.mes));
+  const base = PROJETOS.filter(p => temFerr(p) && (!filtro.cat || p.categoria === filtro.cat));
   const cats = ["Todas", ...new Set(PROJETOS.map(p => p.categoria))];
   const chips = document.getElementById("projCats");
   chips.innerHTML = cats.map(c => {
@@ -531,3 +474,17 @@ linksNav.forEach(a => a.addEventListener("click", e => { e.preventDefault(); mos
 
 iniciarCurriculo();
 mostrarAba((location.hash || "#topo").slice(1), false);
+
+/* Projetos recentes: capas retangulares maiores */
+const estiloCapas = document.createElement("style");
+estiloCapas.textContent = `
+  #destaques .proj { padding: 0 0 18px; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+  #destaques .proj-foto {
+    position: static; transform: none; margin: 0 0 14px; inset: auto;
+    width: 100%; height: 190px; flex: none; border: 0; border-radius: 0; box-shadow: none;
+    background-color: #fff; background-size: cover; background-position: top center;
+  }
+  #destaques .proj-meta, #destaques .proj h4 { padding: 0 14px; }
+  #destaques .proj-link { margin-top: auto; }
+`;
+document.head.appendChild(estiloCapas);

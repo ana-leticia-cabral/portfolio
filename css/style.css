@@ -852,3 +852,90 @@ main{ display: flex; flex-direction: column; height: 100%; min-width: 0; min-hei
 
 /* evita que o total de certificações apareça cortado */
 @media (min-width: 861px){ .hrow{ padding-block: 1px; } .h-track{ height: 8px; } .hbars-total{ margin-top: 0; } }
+
+/* gráfico de barras: projetos por ano */
+.abar{ position: absolute; bottom: 0; left: 50%; width: min(56px, 60%); transform: translateX(-50%); border-radius: 10px 10px 0 0; background: var(--accent); transition: background .2s var(--ease), opacity .2s var(--ease); }
+.bcol[aria-pressed="true"] .abar{ background: var(--taupe); }
+.linha.tem-sel .bcol[aria-pressed="false"] .abar{ opacity: .45; }
+
+/* etiquetas sobre a imagem dos projetos: texto claro no fundo escuro */
+.card-imagem .tag-categoria, .card-imagem .tag-ano{ background: #46364d; color: #fff; }
+
+.sidebar-info .exp-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7e526f;
+}
+
+.sidebar-info .exp-card {
+  padding: 1.1rem 1rem;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(126, 98, 122, 0.18);
+  border-radius: 18px;
+}
+
+.sidebar-info .exp-empresa {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  background: #fff1a8;
+  color: #1f2a5c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.sidebar-info .exp-cargo {
+  margin: 0.8rem 0 0.35rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: #3f2d44;
+}
+
+.sidebar-info .exp-area {
+  margin: 0 0 0.35rem;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: #6b566b;
+}
+
+.sidebar-info .exp-periodo {
+  font-size: 0.78rem;
+  color: #8a748a;
+}
+
+.sidebar-info .exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+}
+
+.sidebar-info .exp-tags li {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(126, 98, 122, 0.3);
+  border-radius: 999px;
+  font-size: 0.73rem;
+  color: #6b566b;
+}
+
+/* ===== Seção Sobre ===== */
+#sobre .intro { max-width: 70ch; font-size: 1.05rem; line-height: 1.7; margin: 0 0 12px; }
+#sobre .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 28px; }
+#sobre .tags span { padding: 6px 14px; border-radius: 999px; background: #dccbd8; color: #46304f; font-size: .85rem; }
+#sobre .tags .destaque { background: #fdf0a8; font-weight: 600; }
+#sobre .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+#sobre .card { background: #fff9f7; color: #46304f; border-radius: 18px; border-top: 4px solid #96687f; padding: 18px 20px; box-shadow: 0 6px 18px rgba(70,48,79,.08); }
+#sobre .card h4 { margin: 0 0 8px; font-size: 1rem; }
+#sobre .card p { margin: 0; font-size: .92rem; line-height: 1.6; }
+
+/* ===== Gráfico de projetos mais compacto ===== */
+#card-meses { height: auto; min-height: 0; align-self: start; }
+#card-meses .hbars { flex: none; height: auto; justify-content: flex-start; gap: 14px; }
+#card-meses .hrow { flex: none; }
+

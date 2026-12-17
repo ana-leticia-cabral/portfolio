@@ -1,10 +1,3 @@
-/* =====================================================
-   DADOS DO PORTFÓLIO — é aqui que você edita o conteúdo.
-   O painel inteiro (números, gráficos, filtros) se recalcula sozinho.
-
-   Imagens: coloque o arquivo em assets/img/ e use img("nome-do-arquivo.webp").
-   Currículo: coloque o PDF em assets/curriculo.pdf (veja CURRICULO, abaixo).
-===================================================== */
 const img = arquivo => "assets/img/" + arquivo;
 
 const CURRICULO = {
@@ -13,92 +6,76 @@ const CURRICULO = {
 };
 
 const PROJETOS = [
-  {categoria: "DASHBOARD",
+  {categoria: "Visualização de dados",
    ano: "Novembro, 2026",
-   titulo: "Análise descritiva da participação dos inscritos do ENEM entre 2016 a 2025.",
+   titulo: "Participantes ENEM 2016 a 2025.",
    link: "https://app.powerbi.com/view?r=eyJrIjoiMWYzZjQ2MDQtMjliZC00MzViLWEyN2ItOWU4Zjc2OTIxZTZiIiwidCI6Ijk0MDBmNTdkLWIwY2EtNGQzOC1iNzA5LWYxYTA3ZDIyMTY4NyJ9",
-   descricao: "A educação é um dos principais eixos sociais: ela amplia o repertório de conhecimentos, prepara para a convivência em sociedade e abre oportunidades profissionais. O ENEM hoje é a principal porta de entrada para o ensino superior no Brasil. Acompanhar quantas pessoas realmente fazem o exame ao longo do tempo, oferece um panorama da procura por educação superior e as características de quem a busca. <br><br>Fonte dos dados: <br>https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem → Microdados do ENEM. <br>Data da coleta dos dados: 17/11/2026.",
+   descricao: "Objetivo: Acompanhar quantas pessoas realmente fazem o exame ao longo do tempo e as características de quem a busca.",
    imagem: img("projeto-enem.png"),
    tags: ["Microsoft Power BI"],
   },
-  {categoria: "Machine Learning",
+  {categoria: "Aprendizado de máquina",
    ano: "Outubro, 2026",
-   titulo: "Previsão do sentimento de consumidores de e-commerce brasileiro a partir de suas avaliações — Regressão Logística",
+   titulo: "Previsão de sentimentos no e-commerce brasileiro.",
    link: "https://ana-leticia-cabral.github.io/formacao-plena-analise-ciencia-dados-2026/7-modulo-intermediarioII-outubro2026/projeto-previsao-sentimentos-consumidores/jupyter-notebook/analise-de-sentimentos.html",
-   descricao: "Projeto Multidisciplinar III da formação de Análise e Ciência de dados da Udemy, no qual dei início aos estudos de Aprendizado de Máquina, utilizando dados de um dataset da plataforma Kaggle chamado Merged Olist Brazilian E-Commerce Dataset for EDA (Conjunto de Dados de E-Commerce Brasileiro da Olist Mesclado para EDA).",
+   descricao: "Objetivo: treinar modelo supervisionado de regressão logística que, com base apenas no comentário no cliente, preveja seu sentimento após receber a compra.",
    imagem: img("projeto-sentimento-consumidores.webp"),
    tags: ["Python"],
   },
-  {categoria: "Manipulação e Análise",
+  {categoria: "Análise de dados",
    ano: "Outubro, 2026",
-   titulo: "Manipulação e análise da base MUNIC 2024 (Pesquisa de Informações Básicas Municipais)",
+   titulo: "Manipulação e análise da base MUNIC 2024.",
    link: "https://ana-leticia-cabral.github.io/formacao-plena-analise-ciencia-dados-2026/6-modulo-intermediario-I-setembro2026/projeto-multidisciplinar-II.html",
-   descricao: "Projeto Multidisciplinar II da formação de Análise e Ciência de dados da Udemy, no qual eu realizei análise das estruturas políticas dos municípios brasileiros para a gestão de assuntos relacionados à igualdade racial, segundo a pesquisa MUNIC 2024 (Pesquisa de Informações Básicas Municipais).",
+   descricao: "Objetivo: realizar a análise das estruturas políticas dos municípios brasileiros para a gestão de assuntos relacionados à igualdade racial, segundo a pesquisa MUNIC 2024 (Pesquisa de Informações Básicas Municipais).",
    imagem: img("projeto-munic.png"),
    tags: ["Python"],
   },
-  {categoria: "ESTATÍSTICA E SIMULAÇÃO",
+  {categoria: "Estatística e simulação",
    ano: "Setembro, 2026",
-   titulo: "Simulação de IMC e risco cardíaco com Python",
+   titulo: "Simulação de IMC e risco cardíaco.",
    link: "https://ana-leticia-cabral.github.io/formacao-plena-analise-ciencia-dados-2026/6-modulo-intermediario-I-setembro2026/projeto-multidisciplinar-I.html",
-   descricao: "Projeto Multidisciplinar I da formação de Análise e Ciência de dados da Udemy, no qual eu realizei a simulação em Python que gera 200 mil indivíduos com altura, peso e sexo a partir da distribuição normal, calcula o IMC e o classifica conforme a OMS, associando cada faixa a um nível de risco cardíaco. A análise usa funções próprias de tendência central, dispersão e posição para comparar os grupos com e sem risco e interpretar a distribuição dos dados.",
+   descricao: "Objetivo: Simular, em Python, indivíduos com altura, peso e sexo a partir da distribuição normal, calcular o IMC e o classificar conforme a OMS, associando cada faixa a um nível de risco cardíaco.",
    tags: ["Python"],
    imagem: img("projeto-imc.webp")
   },
   {
-    categoria: "DASHBOARD",
+    categoria: "Visualização de dados",
     ano: "Agosto, 2026",
-    titulo: "Mortalidade Evitável no Brasil",
+    titulo: "Mortalidade Evitável no Brasil.",
     link: "https://app.powerbi.com/view?r=eyJrIjoiZmVkYWY3NjktMDNhYi00YmEyLTk5MmYtMjY5NmU0NmZhYzIxIiwidCI6Ijk0MDBmNTdkLWIwY2EtNGQzOC1iNzA5LWYxYTA3ZDIyMTY4NyJ9",
-    descricao: "Análise da mortalidade evitável no Brasil com dados do DATASUS/SIM, aplicando a classificação de evitabilidade de Malta et al. em um pipeline de ETL e visualização em Power BI.",
+    descricao: "Objetivo: Analisar a proporção da mortalidade evitável no Brasil com dados do SIM, aplicando a classificação de evitabilidade SUS.",
     tags: ["Microsoft Power BI"],
     imagem: img("projeto-mortalidade.webp")
   },
   {
-    categoria: "ESTUDO DE CASO",
+    categoria: "Análise de dados",
     ano: "Maio, 2026",
     titulo: "Como uma empresa de bem-estar pode ser inteligente?",
     link: "https://www.kaggle.com/code/ninha0911/h-bitos-de-usu-rios-fitbit",
-    descricao: "Projeto final de conclusão do programa Google Data Analytics: identificar o comportamento dos consumidores de dispositivos inteligentes e como transformar em estratégia de marketing.",
+    descricao: "Projeto final de conclusão do programa Google Data Analytics<br><br> Objetivo: identificar o comportamento dos consumidores de dispositivos inteligentes e como transformar em estratégia de marketing.",
     tags: ["Python"],
     imagem: img("projeto-fitbit.webp")
   },
   {
-    categoria: "DASHBOARD",
+    categoria: "Visualização de dados",
     ano: "Maio, 2026",
-    titulo: "Popularidade de Músicas no Spotify",
+    titulo: "Popularidade de Músicas no Spotify.",
     link: "https://public.tableau.com/app/profile/ana.let.cia.cabral.do.ros.rio/viz/AnlisedepopularidadedemsicasnoSpotify/Painel1",
-    descricao: "Análise de popularidade de músicas lançadas entre 1970 e 2020 no Spotify em 2021, com destaques e tendências históricas.",
-    tags: ["MySQL", "Google Sheets", "Python", "Tableau"],
+    descricao: "Objetivo: Analisar os índices de popularidade de músicas no Spotify, investigando padrões e tendências que possam gerar insights relevantes sobre o comportamento do consumo musical.",
+    tags: ["SQL", "Google Sheets", "Python", "Tableau"],
     imagem: img("projeto-spotify.png")
   },
   {
-    categoria: "DASHBOARD",
+    categoria: "Visualização de dados",
     ano: "Fevereiro, 2026",
-    titulo: "Relatório de Vendas — Chaska Café",
+    titulo: "Chaska Café — Relatório de vendas.",
     link: "https://app.powerbi.com/view?r=eyJrIjoiOTE3YjI5NGItYTg4Yi00ZWI1LWI5MWEtZWUxNDk3ZDYwOWE2IiwidCI6IjQ5Nzc0MTY5LTBmZWMtNDdmNy04YTlhLTE0YzIzMGI1MTIyMiJ9",
-    descricao: "Meu primeiro projeto: Análise de vendas de uma rede de fast-food, cobrindo desempenho por produto, sazonalidade e insights de negócio.",
+    descricao: "Objetivo: Analisar vendas de uma rede de fast-food no ano de 2023, cobrindo desempenho por produto.",
     tags: ["Google Sheets", "Microsoft Power BI"],
     imagem: img("projeto-chaska.webp")
   },
 ];
 
-const PRATICA = [
-  {
-    categoria: "Banco de dados e SQL",
-    titulo: "Resolução de queries e modelagem de dados",
-    descricao: "Repositório com consultas SQL, scripts e projetos de modelagem desenvolvidos durante meus estudos de bancos de dados relacionais, utilizando ferramentas como MySQL e PostgreSQL. O objetivo é centralizar esse material como referência para revisões futuras e apoio na resolução de problemas semelhantes.",
-    tags: ["SQL", "MySQL", "PostgreSQL"],
-    link: "https://github.com/ana-leticia-cabral/estudos-banco-de-dados"
-  },
-  {
-    categoria: "Python",
-    titulo: "Estudos de Python para Análise de Dados",
-    descricao: "Repositório com exercícios e scripts desenvolvidos durante meus estudos de Python aplicado à análise de dados, utilizando bibliotecas como pandas e NumPy. O objetivo é centralizar esse material como referência para revisões futuras e apoio na resolução de problemas semelhantes.",
-    tags: ["Jupyter Notebook", "NumPy", "Pandas"],
-    link: "https://github.com/ana-leticia-cabral/estudos-python"
-  },
-];
 
 const CERTIFICACAO = [
   {
